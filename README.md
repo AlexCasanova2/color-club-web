@@ -186,7 +186,7 @@ Resultado verificado: 70 pruebas SQL, 45 unitarias web y 12 escenarios de navega
 correctos (escritorio y móvil). Incluyen roles no autorizados/inactivos, `owner`,
 aislamiento de fotografías, filtros/paginación, confirmación, auditoría, concurrencia
 y cierre real de sesión. El detalle también se comprueba a 320 px sin desbordamiento.
-La compilación de producción local es correcta. No hay push, PR ni despliegue remoto.
+La compilación de producción local es correcta.
 
 ### Primera entrada con invitación
 
@@ -204,6 +204,19 @@ La unidad se puede retirar eliminando los dos componentes `AdminInvite*`, la rut
 `accept-invite`, su inclusión en portada y las pruebas de invitación. El login habitual
 se mantiene sin cambios. Pruebas: 48 unitarias y recorrido local de invitación,
 elección de contraseña, cierre y nuevo login en escritorio y móvil.
+
+### Despliegue de moderación
+
+Publicado en `https://getcolorclub.com` el 2026-10-26 desde `056b76f`, con las tres
+migraciones aplicadas en Supabase. Vercel confirmó el despliegue `7334233537`.
+Login y activación responden 200; las denuncias sin sesión redirigen al login y
+las rutas internas no se almacenan en caché ni se indexan. El flujo completo local
+pasa 48 pruebas unitarias y 14 recorridos de navegador.
+
+La primera invitación de producción falló con HTTP 500 y no creó la cuenta.
+El acceso del moderador sigue pendiente; no hay que repetir un envío incierto sin
+comprobar antes Auth y el estado de la cuenta. No compartir enlaces de sesión,
+contraseñas ni claves administrativas en incidencias o documentación.
 
 ## Contenido legal
 
