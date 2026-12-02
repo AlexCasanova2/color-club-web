@@ -238,6 +238,7 @@ export function AnimatedWorkflow() {
         </nav>
       </header>
 
+      <div className="chapters__body">
       <div className="chapters__rail" aria-hidden="true">
         <div className="chapters__rail-track">
           <span className="chapters__rail-fill" data-rail-fill />
@@ -267,6 +268,7 @@ export function AnimatedWorkflow() {
           );
         })}
       </ol>
+      </div>
 
       <Wave className="chapters__closing" path={closingWavePath} />
       <div className="chapters__more shell">

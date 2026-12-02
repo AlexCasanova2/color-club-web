@@ -2,12 +2,7 @@ import { notFound } from "next/navigation";
 import {
   IoArrowDown,
   IoChatbubbleEllipsesOutline,
-  IoImagesOutline,
-  IoEyeOffOutline,
   IoNotificationsOutline,
-  IoPeopleOutline,
-  IoPodiumOutline,
-  IoTimeOutline,
 } from "react-icons/io5";
 import { AnimatedWorkflow } from "@/components/AnimatedWorkflow";
 import { AdminInviteRedirect } from "@/components/admin/AdminInviteRedirect";
@@ -76,48 +71,70 @@ export default async function HomePage() {
 
       <AnimatedWorkflow />
 
-      <section className="modes-band shell" aria-labelledby="modes-title">
-        <h2 id="modes-title">El mismo juego, muchas formas de salir a mirar.</h2>
-        <div className="mode-ticket">
-          <dl className="mode-ticket__main">
-            <dt>Color del reto</dt>
-            <dd>
-              <strong>Compartido o individual</strong>
-              <p>Elegido por el grupo o asignado al azar.</p>
-            </dd>
-          </dl>
-          <dl className="mode-ticket__stub">
-            <div>
-              <dt><IoTimeOutline aria-hidden="true" /> Duración</dt>
-              <dd>De 30 min a 1 semana</dd>
+      <section className="modes shell" aria-labelledby="modes-title">
+        <header className="modes__head">
+          <p className="kicker">Cada reto cambia</p>
+          <h2 id="modes-title">El mismo juego, muchas formas de salir a mirar.</h2>
+        </header>
+        <div className="modes__grid">
+          <article className="mode-card">
+            <div className="mode-card__visual mode-colors" aria-hidden="true">
+              <div className="mode-colors__row">
+                <span className="mode-colors__label">Compartido</span>
+                <span className="mode-colors__dots mode-colors__dots--shared"><i /><i /><i /><i /></span>
+              </div>
+              <div className="mode-colors__row">
+                <span className="mode-colors__label">Individual</span>
+                <span className="mode-colors__dots mode-colors__dots--solo"><i /><i /><i /><i /></span>
+              </div>
             </div>
-            <div>
-              <dt><IoImagesOutline aria-hidden="true" /> Tamaño del collage</dt>
-              <dd>2, 4, 6, 8, 10 o 12 fotos</dd>
+            <h3>Un color para todos o uno para cada uno</h3>
+            <p>El color lo elige el grupo o lo asigna la app al azar.</p>
+          </article>
+          <article className="mode-card">
+            <div className="mode-card__visual mode-time" aria-hidden="true">
+              <div className="mode-time__ruler"><span className="mode-time__marker" /></div>
+              <div className="mode-time__labels"><span>30 min</span><span>1 semana</span></div>
             </div>
-          </dl>
+            <h3>De 30 minutos a una semana</h3>
+            <p>Un reto rápido para una tarde o uno largo que dure toda la semana.</p>
+          </article>
+          <article className="mode-card">
+            <div className="mode-card__visual mode-sizes" aria-hidden="true">
+              {[2, 4, 6, 8, 10, 12].map((count) => (
+                <span key={count} className={`mode-sizes__grid mode-sizes__grid--${count}`}>
+                  {Array.from({ length: count }, (_, index) => <i key={index} style={{ "--i": index } as React.CSSProperties} />)}
+                </span>
+              ))}
+            </div>
+            <h3>2, 4, 6, 8, 10 o 12 fotos</h3>
+            <p>Cada reto fija cuántas imágenes lleva el collage.</p>
+          </article>
         </div>
       </section>
 
       <section className="social shell" aria-labelledby="social-title">
-        <h2 id="social-title">Privado para el grupo. Imprevisible para todos.</h2>
-        <div className="social__mosaic">
-          <article className="social-card social-card--members">
-            <IoPeopleOutline aria-hidden="true" />
+        <header className="social__head">
+          <p className="kicker">Solo para tu grupo</p>
+          <h2 id="social-title">Privado para el grupo. Imprevisible para todos.</h2>
+        </header>
+        <div className="social__stats">
+          <article className="stat stat--members">
+            <strong className="stat__figure" aria-hidden="true">12</strong>
             <h3>Hasta 12 personas</h3>
             <p>Los clubs son privados y cada invitación se comparte fuera de la web.</p>
-            <ul className="social-notes" role="list">
+            <ul className="stat__notes" role="list">
               <li><IoChatbubbleEllipsesOutline aria-hidden="true" /> Chat privado configurable</li>
               <li><IoNotificationsOutline aria-hidden="true" /> Avisos dentro de la app</li>
             </ul>
           </article>
-          <article className="social-card">
-            <IoEyeOffOutline aria-hidden="true" />
+          <article className="stat stat--hidden">
+            <strong className="stat__figure" aria-hidden="true">0</strong>
             <h3>Sin copiar ideas</h3>
-            <p>Los collages ajenos aparecen cuando empieza la votación.</p>
+            <p>Los collages ajenos no se ven hasta que empieza la votación.</p>
           </article>
-          <article className="social-card">
-            <IoPodiumOutline aria-hidden="true" />
+          <article className="stat stat--points">
+            <strong className="stat__figure" aria-hidden="true">+1</strong>
             <h3>Temporadas con ranking</h3>
             <p>Cada voto suma un punto a la clasificación del club.</p>
           </article>
@@ -125,8 +142,12 @@ export default async function HomePage() {
       </section>
 
       <section className="final-cta" aria-labelledby="download-title">
+        <svg className="final-cta__wave" aria-hidden="true" viewBox="0 0 100 30" preserveAspectRatio="none">
+          <path d="M0 30V16C12 6 26 26 42 14C58 2 74 24 88 12C93 8 97 10 100 14V30Z" />
+        </svg>
         <div className="shell final-cta__inner">
           <div>
+            <p className="kicker">Color Club</p>
             <h2 id="download-title">Solo falta salir a encontrarlos.</h2>
             <p>Tu calle ya está llena de colores.</p>
           </div>
