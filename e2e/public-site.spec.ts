@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 test("visitor understands the product and reaches the download state", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sal a buscar tu color.");
-  await expect(page.getByText("La app estará disponible pronto.").first()).toBeVisible();
+  await expect(page.getByText("La app estará disponible pronto.")).toHaveCount(1);
+  const download = page.getByRole("region", { name: "Solo falta salir a encontrarlos." });
+  await expect(download.getByText("La app estará disponible pronto.")).toBeVisible();
   const howItWorksHref = await page
     .locator('a[href="/como-funciona"]')
     .filter({ hasText: "Ver cómo funciona" })
@@ -21,6 +23,41 @@ test("public navigation exposes no administration or playable flow", async ({ pa
   await expect(page.getByRole("navigation").getByText("internal-admin")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /votar|subir|crear club/i })).toHaveCount(0);
   await expect(page.locator('a[href^="/internal-admin"]')).toHaveCount(0);
+});
+
+test("the homepage guides visitors to the four steps and their collage example", async ({ page }) => {
+  await page.goto("/");
+  const stepsLink = page.getByRole("link", { name: "Ver los pasos" });
+  await stepsLink.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#workflow-title$/);
+  const workflow = page.getByRole("region", { name: "Del club al ranking." });
+  await expect(workflow.getByRole("heading", { level: 2 })).toBeFocused();
+  await expect(workflow.getByRole("figure", { name: /Amarillo limón/ })).toBeVisible();
+  await expect(workflow.locator("ol > li")).toHaveCount(4);
+  await page.keyboard.press("Tab");
+  const firstStep = workflow.getByRole("navigation", { name: "Pasos del juego" }).getByRole("link").first();
+  await expect(firstStep).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#paso-01$/);
+  await expect(workflow.getByRole("link", { name: "Ver cómo funciona" })).toHaveCount(1);
+});
+
+test("the clover settles into its original shape and respects reduced motion", async ({ page }) => {
+  const leaves = page.locator(".home-hero__leaf");
+  const blends = page.locator(".home-hero__mix");
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(leaves).toHaveCount(3);
+  await expect(leaves.first()).toHaveCSS("animation-name", "hero-ink-meets");
+  await expect(blends).toHaveCSS("opacity", "1");
+  await expect(leaves.last()).toHaveCSS("translate", "none");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(leaves.first()).toHaveCSS("animation-name", "none");
+  await expect(blends).toHaveCSS("opacity", "1");
 });
 
 test("internal admin is separated from public chrome", async ({ page }) => {

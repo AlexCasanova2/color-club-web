@@ -8,18 +8,20 @@ import {
 
 export function HeroCollage() {
   return (
-    <figure className="hero-art" aria-label="Ejemplo ficticio de un reto de color amarillo">
-      <div className="hero-art__caption">
-        <span>Reto de hoy</span>
-        <strong>Amarillo limón</strong>
+    <figure className="hero-art" aria-labelledby="hero-collage-caption">
+      <div className="hero-art__card" aria-hidden="true">
+        <div className="hero-art__caption">
+          <span className="hero-art__swatch" />
+          <strong>Amarillo limón</strong>
+        </div>
+        <div className="collage collage--hero">
+          <span className="photo-shape photo-shape--lemon" />
+          <span className="photo-shape photo-shape--awning" />
+          <span className="photo-shape photo-shape--flower" />
+          <span className="photo-shape photo-shape--chair" />
+        </div>
       </div>
-      <div className="collage collage--hero" aria-hidden="true">
-        <span className="photo-shape photo-shape--lemon" />
-        <span className="photo-shape photo-shape--awning" />
-        <span className="photo-shape photo-shape--flower" />
-        <span className="photo-shape photo-shape--chair" />
-      </div>
-      <figcaption>Ejemplo ficticio · 4 de 4 fotos</figcaption>
+      <figcaption id="hero-collage-caption">Amarillo limón · Ejemplo de collage con 4 fotos</figcaption>
     </figure>
   );
 }

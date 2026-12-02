@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import {
+  IoArrowDown,
   IoChatbubbleEllipsesOutline,
+  IoImagesOutline,
   IoEyeOffOutline,
   IoNotificationsOutline,
   IoPeopleOutline,
@@ -9,10 +11,9 @@ import {
 } from "react-icons/io5";
 import { AnimatedWorkflow } from "@/components/AnimatedWorkflow";
 import { AdminInviteRedirect } from "@/components/admin/AdminInviteRedirect";
-import { DownloadCta, LearnMoreLink } from "@/components/DownloadCta";
+import { DownloadCta } from "@/components/DownloadCta";
+import { HeroTrebol } from "@/components/HeroTrebol";
 import { JsonLd } from "@/components/JsonLd";
-import { HeroCollage } from "@/components/ProductVisuals";
-import { RevealSection } from "@/components/RevealSection";
 import { getPageContent } from "@/lib/cms";
 import { breadcrumbJsonLd, getDownloadOptions, pageMetadata, siteConfig, webPageJsonLd } from "@/lib/site";
 
@@ -55,83 +56,83 @@ export default async function HomePage() {
           softwareJsonLd,
         ]}
       />
-      <section className="home-hero shell">
-        <div className="home-hero__copy reveal" style={{ "--i": 0 } as React.CSSProperties}>
-          <p className="kicker">{content.hero_kicker}</p>
-          <h1>{content.hero_title}</h1>
-          <p className="home-hero__lede">
-            {content.hero_body}
-          </p>
-          <div className="home-hero__actions">
-            <DownloadCta />
-            <LearnMoreLink />
+      <section className="home-hero">
+        <div className="home-hero__ink">
+          <div className="home-hero__inner shell">
+            <HeroTrebol />
+            <div className="home-hero__copy">
+              <h1>{content.hero_title}</h1>
+              <p className="home-hero__lede">{content.hero_body}</p>
+              <a className="button button--light" href="#workflow-title">
+                Ver los pasos <IoArrowDown aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
-        <div className="reveal" style={{ "--i": 1 } as React.CSSProperties}>
-          <HeroCollage />
-        </div>
+        <svg className="home-hero__wave" aria-hidden="true" viewBox="0 0 100 30" preserveAspectRatio="none">
+          <path d="M0 0 H100 V10 C88 24 74 4 58 16 C44 27 26 6 12 18 C7 22 3 20 0 16 Z" />
+        </svg>
       </section>
 
       <AnimatedWorkflow />
 
-      <RevealSection className="modes-band" direction="right">
-        <div className="shell modes-band__grid">
-          <header>
-            <p className="kicker">Cada reto cambia</p>
-            <h2>El mismo juego, muchas formas de salir a mirar.</h2>
-          </header>
-          <div className="mode-orbit" aria-label="Opciones de los retos">
-            <article className="mode-orbit__main">
-              <span>Color</span>
+      <section className="modes-band shell" aria-labelledby="modes-title">
+        <h2 id="modes-title">El mismo juego, muchas formas de salir a mirar.</h2>
+        <div className="mode-ticket">
+          <dl className="mode-ticket__main">
+            <dt>Color del reto</dt>
+            <dd>
               <strong>Compartido o individual</strong>
               <p>Elegido por el grupo o asignado al azar.</p>
-            </article>
-            <div className="mode-orbit__note mode-orbit__note--time">
-              <IoTimeOutline aria-hidden="true" />
-              <span>30 min → 1 semana</span>
+            </dd>
+          </dl>
+          <dl className="mode-ticket__stub">
+            <div>
+              <dt><IoTimeOutline aria-hidden="true" /> Duración</dt>
+              <dd>De 30 min a 1 semana</dd>
             </div>
-            <div className="mode-orbit__note mode-orbit__note--photos">
-              <span>2 · 4 · 6 · 8 · 10 · 12 fotos</span>
+            <div>
+              <dt><IoImagesOutline aria-hidden="true" /> Tamaño del collage</dt>
+              <dd>2, 4, 6, 8, 10 o 12 fotos</dd>
             </div>
-          </div>
+          </dl>
         </div>
-      </RevealSection>
+      </section>
 
-      <RevealSection className="social shell" labelledBy="social-title" direction="up">
-        <header className="section-heading section-heading--wide">
-          <p>Jugar juntos, sin jugar igual</p>
-          <h2 id="social-title">Privado para el grupo. Imprevisible para todos.</h2>
-        </header>
+      <section className="social shell" aria-labelledby="social-title">
+        <h2 id="social-title">Privado para el grupo. Imprevisible para todos.</h2>
         <div className="social__mosaic">
           <article className="social-card social-card--members">
             <IoPeopleOutline aria-hidden="true" />
             <h3>Hasta 12 personas</h3>
             <p>Los clubs son privados y cada invitación se comparte fuera de la web.</p>
+            <ul className="social-notes" role="list">
+              <li><IoChatbubbleEllipsesOutline aria-hidden="true" /> Chat privado configurable</li>
+              <li><IoNotificationsOutline aria-hidden="true" /> Avisos dentro de la app</li>
+            </ul>
           </article>
-          <article className="social-card social-card--hidden">
+          <article className="social-card">
             <IoEyeOffOutline aria-hidden="true" />
             <h3>Sin copiar ideas</h3>
             <p>Los collages ajenos aparecen cuando empieza la votación.</p>
           </article>
-          <article className="social-card social-card--ranking">
+          <article className="social-card">
             <IoPodiumOutline aria-hidden="true" />
             <h3>Temporadas con ranking</h3>
             <p>Cada voto suma un punto a la clasificación del club.</p>
           </article>
-          <div className="social-notes">
-            <span><IoChatbubbleEllipsesOutline aria-hidden="true" /> Chat privado configurable</span>
-            <span><IoNotificationsOutline aria-hidden="true" /> Avisos dentro de la app</span>
-          </div>
         </div>
-      </RevealSection>
+      </section>
 
-      <RevealSection className="final-cta shell" labelledBy="download-title" direction="scale">
-        <div>
-          <p className="kicker">Tu calle ya está llena de colores</p>
-          <h2 id="download-title">Solo falta salir a encontrarlos.</h2>
+      <section className="final-cta" aria-labelledby="download-title">
+        <div className="shell final-cta__inner">
+          <div>
+            <h2 id="download-title">Solo falta salir a encontrarlos.</h2>
+            <p>Tu calle ya está llena de colores.</p>
+          </div>
+          <DownloadCta />
         </div>
-        <DownloadCta />
-      </RevealSection>
+      </section>
     </>
   );
 }

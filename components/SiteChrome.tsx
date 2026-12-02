@@ -14,7 +14,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <>
       <Header />
       <main id="contenido">{children}</main>
-      <Footer />
+      <Footer compact={pathname === "/"} />
     </>
   );
 }

@@ -14,14 +14,18 @@ const footerLinks = [
   ["Eliminar cuenta", "/eliminar-cuenta"],
 ] as const;
 
-export function Footer() {
+export function Footer({ compact = false }: { compact?: boolean }) {
   return (
-    <footer className="site-footer">
+    <footer className={compact ? "site-footer site-footer--compact" : "site-footer"}>
       <div className="shell site-footer__inner">
-        <p className="site-footer__statement">
-          El próximo color puede estar a la vuelta de la esquina.
-        </p>
-        <DownloadCta compact />
+        {!compact && (
+          <>
+            <p className="site-footer__statement">
+              El próximo color puede estar a la vuelta de la esquina.
+            </p>
+            <DownloadCta compact />
+          </>
+        )}
         <div className="site-footer__meta">
           <Brand compact />
           <nav aria-label="Enlaces del pie">
