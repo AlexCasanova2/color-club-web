@@ -1,9 +1,7 @@
 import { notFound } from "next/navigation";
-import { DownloadCta } from "@/components/DownloadCta";
 import { HowItWorksTour } from "@/components/HowItWorksTour";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { RevealSection } from "@/components/RevealSection";
 import { getPageContent } from "@/lib/cms";
 import { breadcrumbJsonLd, howToJsonLd, pageMetadata, webPageJsonLd } from "@/lib/site";
 
@@ -37,10 +35,6 @@ export default async function HowItWorksPage() {
         <p>{content.hero_body}</p>
       </PageHero>
       <HowItWorksTour />
-      <RevealSection className="inline-cta shell" direction="scale">
-        <h2>¿Listos para el primer color?</h2>
-        <DownloadCta />
-      </RevealSection>
     </>
   );
 }

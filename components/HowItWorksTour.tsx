@@ -61,8 +61,13 @@ const stages = [
 
 export function HowItWorksTour() {
   return (
-    <section className="tour shell" aria-label="Recorrido completo por un reto">
-      <ol>
+    <section className="tour shell" aria-labelledby="tour-title">
+      <header className="tour__head">
+        <p className="kicker">Un reto de principio a fin</p>
+        <h2 id="tour-title">Seis momentos.</h2>
+        <p>Del grupo que se junta a los puntos de la temporada, esto es lo que pasa en cada fase.</p>
+      </header>
+      <ol className="tour__list">
         {stages.map((stage, index) => {
           const Icon = stage.icon;
           return (
@@ -71,16 +76,15 @@ export function HowItWorksTour() {
               id={`paso-${index + 1}`}
               key={stage.title}
             >
-              <div className="tour-stage__number">
+              <span className="tour-stage__marker" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
-              </div>
+              </span>
               <div className="tour-stage__copy">
                 <Icon aria-hidden="true" />
-                <h2>{stage.title}</h2>
+                <h3>{stage.title}</h3>
                 <p>{stage.text}</p>
                 <strong>{stage.note}</strong>
               </div>
-              <div className="tour-stage__swatch" aria-hidden="true" />
             </li>
           );
         })}
