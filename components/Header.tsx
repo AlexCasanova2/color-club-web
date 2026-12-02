@@ -1,9 +1,9 @@
 import Link from "next/link";
 import {
   IoColorPaletteOutline,
+  IoDownloadOutline,
   IoHomeOutline,
   IoMapOutline,
-  IoOpenOutline,
   IoHelpCircleOutline,
 } from "react-icons/io5";
 import { Brand } from "./Brand";
@@ -13,6 +13,7 @@ const links = [
   { href: "/", label: "Inicio", icon: IoHomeOutline },
   { href: "/como-funciona", label: "Cómo funciona", short: "Cómo", icon: IoMapOutline },
   { href: "/soporte", label: "Soporte", icon: IoHelpCircleOutline },
+  { href: "/descargar", label: "Descargar", icon: IoDownloadOutline },
 ] as const;
 
 export function Header() {
@@ -24,16 +25,16 @@ export function Header() {
         <nav className="desktop-nav" aria-label="Navegación principal">
           <Brand compact />
           <div className="desktop-nav__links">
-            {links.slice(1).map((link) => (
+            {links.slice(1, -1).map((link) => (
               <Link key={link.href} href={link.href}>
                 {link.label}
               </Link>
             ))}
           </div>
           {download ? (
-            <a className="nav-cta" href={download.href} rel="noreferrer">
-              Descargar <IoOpenOutline aria-hidden="true" />
-            </a>
+            <Link className="nav-cta" href="/descargar">
+              Descargar <IoDownloadOutline aria-hidden="true" />
+            </Link>
           ) : (
             <span className="nav-status">
               <IoColorPaletteOutline aria-hidden="true" /> Próximamente

@@ -12,21 +12,21 @@ afterEach(() => {
 });
 
 describe("public configuration", () => {
-  it("does not create fake store links when no URL is configured", async () => {
-    const { getDownloadOptions } = await import("@/lib/site");
-    expect(getDownloadOptions()).toEqual([]);
-  });
-
-  it("uses the waitlist only when stores are unavailable", async () => {
-    process.env.NEXT_PUBLIC_WAITLIST_URL = "https://example.com/waitlist";
+  it("defaults to the published App Store listing", async () => {
     const { getDownloadOptions } = await import("@/lib/site");
     expect(getDownloadOptions()).toEqual([
       {
-        href: "https://example.com/waitlist",
-        label: "Avisadme cuando esté lista",
-        store: "waitlist",
+        href: "https://apps.apple.com/es/app/color-club/id6793086292",
+        label: "Descargar para iPhone",
+        store: "app-store",
       },
     ]);
+  });
+
+  it("never shows the waitlist while the App Store listing exists", async () => {
+    process.env.NEXT_PUBLIC_WAITLIST_URL = "https://example.com/waitlist";
+    const { getDownloadOptions } = await import("@/lib/site");
+    expect(getDownloadOptions().map((option) => option.store)).toEqual(["app-store"]);
   });
 
   it("prioritises real store links over the waitlist", async () => {

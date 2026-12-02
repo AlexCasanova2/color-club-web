@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { createSupabasePublicClient } from "./supabase/public";
 import type { createSupabaseServerClient } from "./supabase/server";
-import { isLegalRoute, publicRoutes, routeDescriptions, routeLabels, type PublicRoute } from "./site";
+import { isCodeOwnedRoute, publicRoutes, routeDescriptions, routeLabels, type PublicRoute } from "./site";
 
 export type SitePageContent = {
   route: PublicRoute;
@@ -105,6 +105,15 @@ export const fallbackPageContent: Record<PublicRoute, SitePageContent> = {
     hero_body: "Pasos, consecuencias y canal alternativo si ya no puedes acceder a la app.",
     published: true,
   },
+  "/descargar": {
+    route: "/descargar",
+    seo_title: "Descarga Color Club para iPhone",
+    seo_description: routeDescriptions["/descargar"],
+    hero_kicker: "Ya en la App Store",
+    hero_title: "Descarga Color Club.",
+    hero_body: "Gratis para iPhone. Crea tu club, invita a tu gente y salid a buscar el primer color.",
+    published: true,
+  },
 };
 
 export function isPublicRoute(value: string): value is PublicRoute {
@@ -112,7 +121,7 @@ export function isPublicRoute(value: string): value is PublicRoute {
 }
 
 export const getPageContent = cache(async (route: PublicRoute): Promise<SitePageContent | null> => {
-  if (isLegalRoute(route)) return fallbackPageContent[route];
+  if (isCodeOwnedRoute(route)) return fallbackPageContent[route];
 
   const supabase = createSupabasePublicClient();
   if (!supabase) return fallbackPageContent[route];
@@ -141,7 +150,7 @@ export async function getAllPageContent(): Promise<SitePageContent[]> {
   const pages = (data as SitePageContent[] | null) ?? [];
   const byRoute = new Map(pages.map((page) => [page.route, page]));
   for (const route of publicRoutes) {
-    if (isLegalRoute(route)) byRoute.set(route, fallbackPageContent[route]);
+    if (isCodeOwnedRoute(route)) byRoute.set(route, fallbackPageContent[route]);
   }
   return [...byRoute.values()];
 }

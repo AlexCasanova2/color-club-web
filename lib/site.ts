@@ -11,6 +11,7 @@ export const publicRoutes = [
   "/normas-comunidad",
   "/contenido-y-fotos",
   "/eliminar-cuenta",
+  "/descargar",
 ] as const;
 
 export type PublicRoute = (typeof publicRoutes)[number];
@@ -29,6 +30,11 @@ export function isLegalRoute(route: PublicRoute) {
   return legalRoutes.includes(route);
 }
 
+// Rutas cuyo contenido vive en el código y no en el CMS editorial.
+export function isCodeOwnedRoute(route: PublicRoute) {
+  return isLegalRoute(route) || route === "/descargar";
+}
+
 export const routeLabels: Record<PublicRoute, string> = {
   "/": "Inicio",
   "/como-funciona": "Cómo funciona",
@@ -40,6 +46,7 @@ export const routeLabels: Record<PublicRoute, string> = {
   "/normas-comunidad": "Normas de la comunidad",
   "/contenido-y-fotos": "Contenido y fotos",
   "/eliminar-cuenta": "Eliminar la cuenta",
+  "/descargar": "Descargar",
 };
 
 export const routeDescriptions: Record<PublicRoute, string> = {
@@ -53,6 +60,7 @@ export const routeDescriptions: Record<PublicRoute, string> = {
   "/normas-comunidad": "Reglas de convivencia, seguridad, contenido permitido y moderación dentro de Color Club.",
   "/contenido-y-fotos": "Derechos, permisos, visibilidad y almacenamiento de fotografías y contenido en Color Club.",
   "/eliminar-cuenta": "Pasos para eliminar una cuenta de Color Club y explicación de sus efectos sobre datos y contenido.",
+  "/descargar": "Descarga Color Club gratis en la App Store para iPhone y empieza a jugar retos de color con tus amigos.",
 };
 
 export const seoKeywords = [
@@ -77,6 +85,7 @@ export const routeKeywords: Record<PublicRoute, readonly string[]> = {
   "/normas-comunidad": ["normas Color Club", "moderación Color Club", "seguridad comunidad"],
   "/contenido-y-fotos": ["política de fotos Color Club", "derechos fotografías Color Club"],
   "/eliminar-cuenta": ["eliminar cuenta Color Club", "borrar datos Color Club"],
+  "/descargar": ["descargar Color Club", "Color Club App Store", "Color Club iPhone"],
 };
 
 export const siteConfig = {
@@ -84,7 +93,8 @@ export const siteConfig = {
   description:
     "Retos privados de color para fotografiar, crear collages y jugar con amigos.",
   siteUrl: "https://getcolorclub.com",
-  appStoreUrl: process.env.NEXT_PUBLIC_APP_STORE_URL || "",
+  appStoreId: "6793086292",
+  appStoreUrl: process.env.NEXT_PUBLIC_APP_STORE_URL || "https://apps.apple.com/es/app/color-club/id6793086292",
   playStoreUrl: process.env.NEXT_PUBLIC_PLAY_STORE_URL || "",
   waitlistUrl: process.env.NEXT_PUBLIC_WAITLIST_URL || "",
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",

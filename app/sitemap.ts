@@ -16,6 +16,7 @@ const routeSeo: Record<
   "/normas-comunidad": { changeFrequency: "yearly", priority: 0.4 },
   "/contenido-y-fotos": { changeFrequency: "yearly", priority: 0.4 },
   "/eliminar-cuenta": { changeFrequency: "yearly", priority: 0.5 },
+  "/descargar": { changeFrequency: "monthly", priority: 0.9 },
 };
 
 export function buildSitemap(

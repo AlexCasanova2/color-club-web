@@ -3,9 +3,8 @@ import { expect, test } from "@playwright/test";
 test("visitor understands the product and reaches the download state", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sal a buscar tu color.");
-  await expect(page.getByText("La app estará disponible pronto.")).toHaveCount(1);
   const download = page.getByRole("region", { name: "Solo falta salir a encontrarlos." });
-  await expect(download.getByText("La app estará disponible pronto.")).toBeVisible();
+  await expect(download.getByRole("link", { name: /Descargar para iPhone/ })).toHaveAttribute("href", /apps\.apple\.com\/.*id6793086292/);
   const howItWorksHref = await page
     .locator('a[href="/como-funciona"]')
     .filter({ hasText: "Ver cómo funciona" })
@@ -173,3 +172,10 @@ for (const width of [320, 375, 390, 414, 640, 768, 1024, 1440]) {
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
   });
 }
+
+test("download page links to the App Store", async ({ page }) => {
+  await page.goto("/descargar");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Descarga Color Club.");
+  await expect(page.getByRole("link", { name: /App Store/ })).toHaveAttribute("href", /apps\.apple\.com\/.*id6793086292/);
+  await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveAttribute("content", /app-id=6793086292/);
+});
