@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // iOS lo descarga para los Universal Links: debe servirse como JSON.
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
+      {
         source: "/internal-admin/:path*",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },

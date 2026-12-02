@@ -1,0 +1,25 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "XZ6LPBUVT4.com.colorclub.app"
+        ],
+        "components": [
+          {
+            "/": "/c/*"
+          },
+          {
+            "/": "/a/*"
+          }
+        ],
+        "appID": "XZ6LPBUVT4.com.colorclub.app",
+        "paths": [
+          "/c/*",
+          "/a/*"
+        ]
+      }
+    ]
+  }
+}

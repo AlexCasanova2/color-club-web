@@ -1505,6 +1505,104 @@ p {
   display: none;
 }
 
+/* Invitación (enlaces /c/ y /a/ que comparte la app) */
+.invite-hero .home-hero__copy {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.invite-ticket {
+  position: relative;
+  display: grid;
+  gap: var(--space-xs);
+  width: min(100%, 26rem);
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.invite-ticket::before,
+.invite-ticket::after {
+  position: absolute;
+  inset-block-start: calc(100% - 4.35rem);
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  content: "";
+}
+
+.invite-ticket::before { inset-inline-start: -0.8rem; }
+.invite-ticket::after { inset-inline-end: -0.8rem; }
+
+.invite-ticket__label {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.invite-ticket__code {
+  margin: 0;
+  font-family: var(--font-display-condensed);
+  font-size: clamp(1.7rem, 8.4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.invite-ticket__perforation {
+  margin-block: var(--space-xs) 0;
+  border-block-start: 2px dashed var(--color-line);
+}
+
+.invite-ticket__copy {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-xs);
+  padding-inline: var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.invite-ticket__copy svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.invite-ticket__copy:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+.invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.invite-actions__open {
+  min-height: 4rem;
+  padding-inline: var(--space-lg) var(--space-md);
+  border-color: var(--color-yellow);
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  font-size: 1.05rem;
+}
+
 .first-steps {
   display: grid;
   gap: var(--space-xl);
